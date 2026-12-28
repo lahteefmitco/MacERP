@@ -1,0 +1,25 @@
+<!-- Microsoft.NET.Sdk.Web provides the ASP.NET Core build defaults and web host references. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Build for the installed .NET 11 runtime. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Enable compiler analysis of null values, e.g. Company? versus Company. -->
+    <Nullable>enable</Nullable>
+    <!-- Include common namespaces automatically for a concise sample. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Dapper supplies parameterized ADO.NET query helpers and object mapping. -->
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <!-- Explicit compatible cryptography dependency, pinned to avoid the earlier vulnerable version. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <!-- Npgsql is the actual PostgreSQL driver used by Dapper. -->
+    <PackageReference Include="Npgsql" Version="11.0.0" />
+    <!-- DbUp reads, executes and journals SQL migrations per database. -->
+    <PackageReference Include="dbup-postgresql" Version="7.0.1" />
+    <!-- ASP.NET Core bearer-token handler verifies incoming JWTs. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+    <!-- Embed migration files inside the compiled assembly. Operator.Upgrade filters them by folder. -->
+    <EmbeddedResource Include="Sql/**/*.sql" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+# Never commit generated secrets or signing keys.
+.env
+# Compiler output and NuGet restore artifacts.
+bin/
+obj/
+# Local IDE user settings.
+*.user
+# Private key files and setup state/logs.
+.keys/
